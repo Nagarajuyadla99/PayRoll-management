@@ -1,6 +1,8 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String,DateTime,ForeignKey
 from database import Base
 from sqlalchemy import Float
+from datetime import datetime
+
 
 class Worker(Base):
     __tablename__ = "worker"
@@ -12,3 +14,6 @@ class Worker(Base):
     email = Column(String(150), unique=True, nullable=False)
     role = Column(String(50), default="employee")
     salary = Column(Float, default=0)  
+
+
+

@@ -1,3 +1,5 @@
+print("🔥 MAIN.PY LOADED 🔥")
+
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
 from database import Base, engine, get_db
@@ -11,11 +13,16 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import Path
 from pydantic import BaseModel, EmailStr
+from password_reset import router as password_reset_router
+
+
 
 # Create tables
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
+app.include_router(password_reset_router)
+
 
 origins = ["http://localhost:3000"]
 
@@ -70,7 +77,7 @@ def manager_or_admin(current_user:Worker = Depends(get_current_user)):
 def create_worker(worker: WorkerCreate, 
                   db: Session = Depends(get_db),
                   current_user: Worker = Depends(require_admin)):
-    existing = db.query(Worker).filter(Worker.name == worker.name).first()
+    existing = db.query(Worker).filter(Worker.email == worker.email).first()
     if existing:
         raise HTTPException(status_code=400, detail="User already exists")
 
@@ -223,3 +230,5 @@ def delete_worker(
     db.delete(worker)
     db.commit()
     return {"message": "Account deleted successfully"}
+
+
