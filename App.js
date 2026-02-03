@@ -8,6 +8,7 @@ import Home from "./Home/Home";
 import About from "./About/About"
 import NotFound from "./NotFound/NotFound";
 import Navbar from "./Navbar/Navbar";
+import LeaveModule from "./reactapp/src/Leave/LeaveModule";
 
 function App() {
   const isLoggedIn = !!localStorage.getItem("token");
